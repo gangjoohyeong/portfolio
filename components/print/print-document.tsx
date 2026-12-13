@@ -23,6 +23,11 @@ function Highlights({ items }: { items: string[] }) {
   );
 }
 
+/** 링크 표시용: 프로토콜과 끝 슬래시를 뗀 주소 */
+function displayUrl(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
 function ProjectShots({ project }: { project: Project }) {
   const images = project.images ?? [];
   if (images.length === 0) return null;
@@ -52,26 +57,48 @@ export function PrintDocument({
   const exp = calcExperience(d.personal.experienceSince);
 
   const Header = (
-    <div className="p-header">
-      <h1>
-        {d.personal.name} <span className="en">{d.personal.nameEn}</span>
-      </h1>
-      <div className="p-title">
-        {d.personal.title} · {variant === "resume" ? "이력서" : "포트폴리오"}
+    <header className="p-header">
+      <div className="p-row">
+        <h1>
+          {d.personal.name} <span className="en">{d.personal.nameEn}</span>
+        </h1>
+        {variant === "portfolio" && (
+          <span className="p-doctype">포트폴리오</span>
+        )}
       </div>
-      <div className="p-contact">
-        <span>
-          ✉ <a href={`mailto:${d.personal.email}`}>{d.personal.email}</a>
-        </span>
-        <span>☎ {d.personal.phone}</span>
-        <span>⚲ {d.personal.location}</span>
-      </div>
-      <div className="p-contact">
-        <span>GitHub · {d.personal.github}</span>
-        <span>LinkedIn · {d.personal.linkedin}</span>
-      </div>
-      <span className="p-badge">경력 {exp.label}</span>
-    </div>
+      <p className="p-title">
+        {d.personal.title}
+        <span className="p-career">경력 {exp.label}</span>
+      </p>
+      <dl className="p-contact">
+        <div>
+          <dt>이메일</dt>
+          <dd>
+            <a href={`mailto:${d.personal.email}`}>{d.personal.email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>전화</dt>
+          <dd>{d.personal.phone}</dd>
+        </div>
+        <div>
+          <dt>거주지</dt>
+          <dd>{d.personal.location}</dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd>
+            <a href={d.personal.github}>{displayUrl(d.personal.github)}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd>
+            <a href={d.personal.linkedin}>{displayUrl(d.personal.linkedin)}</a>
+          </dd>
+        </div>
+      </dl>
+    </header>
   );
 
   const Summary = (
@@ -179,10 +206,12 @@ export function PrintDocument({
       {d.projects.map((p, i) => (
         <div className="p-proj" key={i}>
           <div className="p-row">
-            <span className="p-proj-title">{p.title}</span>
+            <div className="p-proj-head">
+              <span className="p-proj-title">{p.title}</span>
+              {p.org && <span className="p-proj-org">{p.org}</span>}
+            </div>
             <span className="p-period">{p.period}</span>
           </div>
-          {p.org && <div className="p-proj-org">{p.org}</div>}
           <div className="p-desc">{p.summary}</div>
           <Highlights items={p.highlights} />
           <div className="p-tags">

@@ -45,51 +45,73 @@
   padding: 12mm 13mm;
 }
 
-/* ---- 헤더 ---- */
+/* ---- 헤더 (좌측 정렬: 이름 → 직함·경력 → 연락처 2열) ---- */
 .p-header {
-  text-align: center;
   border-bottom: 2.5px solid var(--p-accent);
   padding-bottom: 14px;
   margin-bottom: 18px;
 }
 .p-header h1 {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 .p-header h1 .en {
+  margin-left: 4px;
   color: var(--p-muted);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.p-header .p-doctype {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--p-muted);
+  white-space: nowrap;
 }
 .p-header .p-title {
   color: var(--p-accent);
   font-weight: 600;
   font-size: 14px;
-  margin-top: 2px;
+  margin-top: 3px;
 }
+.p-header .p-career {
+  color: var(--p-ink-soft);
+  font-weight: 500;
+}
+.p-header .p-career::before {
+  content: "·";
+  margin: 0 7px;
+  color: var(--p-muted);
+}
+/* 연락처: 라벨-값 쌍을 3행씩 세로로 채워 2열로 */
 .p-contact {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 8px;
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 2px 44px;
+  margin-top: 12px;
   font-size: 12px;
+}
+.p-contact > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.p-contact dt {
+  width: 50px;
+  flex: none;
+  font-size: 11.5px;
+  color: var(--p-muted);
+}
+.p-contact dd {
   color: var(--p-ink-soft);
 }
 .p-contact a {
-  color: var(--p-ink-soft);
+  color: inherit;
   text-decoration: none;
-}
-.p-badge {
-  display: inline-block;
-  margin-top: 9px;
-  padding: 3px 12px;
-  background: var(--p-accent-soft);
-  color: var(--p-accent-ink);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
 }
 
 /* ---- 섹션 ---- */
@@ -170,15 +192,25 @@
   margin-bottom: 2px;
 }
 
-/* ---- 프로젝트 ---- */
+/* ---- 프로젝트 (박스 없이 hairline 으로만 구분) ---- */
 .p-proj {
-  margin-bottom: 12px;
-  padding: 9px 13px;
-  background: var(--p-surface);
-  border-left: 3px solid var(--p-accent);
-  border-radius: 8px;
+  padding: 11px 0 12px;
+  border-top: 1px solid var(--p-border);
   break-inside: avoid;
   page-break-inside: avoid;
+}
+.p-section-title + .p-proj {
+  border-top: 0;
+  padding-top: 2px;
+}
+.p-proj:last-child {
+  padding-bottom: 0;
+}
+.p-proj .p-proj-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
 }
 .p-proj .p-proj-title {
   font-size: 13.5px;
@@ -186,14 +218,14 @@
   color: var(--p-ink);
 }
 .p-proj .p-proj-org {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--p-muted);
   font-weight: 500;
 }
 .p-proj .p-desc {
   font-size: 12px;
   color: var(--p-ink-soft);
-  margin: 4px 0;
+  margin: 3px 0 5px;
 }
 .p-proj .p-list li {
   font-size: 11.8px;
@@ -203,19 +235,21 @@
   font-weight: 600;
 }
 
+/* 기술 태그: 칩 대신 가운뎃점으로 잇는 한 줄 텍스트 */
 .p-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
   margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--p-muted);
 }
+/* inline-block: 태그 사이에서만 줄바꿈하고 "Rook-Ceph" 같은 이름은 쪼개지 않음 */
 .p-tag {
-  font-size: 10.5px;
-  font-weight: 500;
-  padding: 1.5px 7px;
-  border-radius: 4px;
-  background: var(--p-accent-soft);
-  color: var(--p-accent-ink);
+  display: inline-block;
+  white-space: nowrap;
+}
+.p-tag:not(:last-child)::after {
+  content: "·";
+  margin: 0 5px;
 }
 
 /* ---- 프로젝트 이미지 (비율 무관 자연 배치, 가로 지면에 맞춰 크게) ---- */
