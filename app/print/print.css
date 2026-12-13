@@ -357,6 +357,390 @@
 }
 
 /* =============================================================================
+   포트폴리오 장표(deck): A4 가로 한 장 = 장표 하나
+   ============================================================================= */
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10mm;
+}
+.slide {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 297mm;
+  height: 210mm;
+  padding: 13mm 16mm 17mm;
+  overflow: hidden;
+  background: #fff;
+  color: var(--p-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  break-after: page;
+  page-break-after: always;
+}
+.slide:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+.d-foot {
+  position: absolute;
+  right: 16mm;
+  bottom: 7mm;
+  left: 16mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 장표 머리 ---- */
+.d-head {
+  flex: none;
+  margin-bottom: 8mm;
+}
+.d-head h2 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.d-head.is-compact {
+  margin-bottom: 5mm;
+}
+.d-head .d-shot-title {
+  margin-top: 3px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.d-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+}
+.d-meta > span + span::before {
+  content: "·";
+  margin-right: 8px;
+}
+.d-meta .d-no {
+  font-weight: 700;
+  color: var(--p-accent);
+}
+.d-meta .d-no + span::before {
+  content: none;
+}
+.d-meta .d-no {
+  margin-right: 2px;
+}
+
+/* ---- 표지 ---- */
+.slide.is-cover {
+  padding: 22mm 18mm 18mm;
+}
+/* 표지 내용은 .d-cover 한 겹 안에 있으므로 그리드도 이 요소에 건다 */
+.d-cover {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20mm;
+  min-height: 0;
+}
+.d-cover-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.d-cover-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-accent);
+}
+.d-cover-main h1 {
+  margin-top: 6mm;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.d-cover-main h1 .en {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--p-muted);
+}
+.d-cover-title {
+  margin-top: 7mm;
+  padding-top: 5mm;
+  border-top: 2.5px solid var(--p-accent);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--p-accent);
+}
+.d-cover-title span {
+  font-weight: 500;
+  color: var(--p-ink-soft);
+}
+.d-cover-title span::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--p-muted);
+}
+.d-cover-lead {
+  max-width: 46ch;
+  margin-top: 4mm;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--p-ink-soft);
+}
+.d-contact {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 14px;
+  margin-top: auto;
+  font-size: 12px;
+}
+.d-contact > div {
+  display: contents;
+}
+.d-contact dt {
+  color: var(--p-muted);
+}
+.d-contact dd {
+  color: var(--p-ink-soft);
+}
+.d-toc {
+  align-self: center;
+  list-style: none;
+  border-top: 1px solid var(--p-border);
+}
+.d-toc li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--p-border);
+  font-variant-numeric: tabular-nums;
+}
+.d-toc-no {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--p-accent);
+}
+.d-toc-title {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.d-toc-period {
+  font-size: 11.5px;
+  color: var(--p-muted);
+}
+
+/* ---- 소개 ---- */
+.d-profile {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14mm;
+  min-height: 0;
+}
+.d-prose p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--p-ink-soft);
+}
+.d-prose p + p {
+  margin-top: 4mm;
+}
+.d-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+  font-size: 12px;
+}
+.d-side h3 {
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--p-border);
+  font-size: 13px;
+  font-weight: 700;
+}
+.d-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.d-entry b {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.d-entry p {
+  color: var(--p-muted);
+}
+.d-period {
+  font-size: 11.5px;
+  color: var(--p-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.d-skills {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 12px;
+}
+.d-skills > div {
+  display: contents;
+}
+.d-skills dt {
+  font-weight: 600;
+}
+.d-skills dd {
+  color: var(--p-ink-soft);
+}
+.d-certs {
+  margin-top: 4px;
+  color: var(--p-ink-soft);
+}
+
+/* ---- 프로젝트 개요: 왼쪽 설명, 오른쪽 대표 이미지 ---- */
+.d-overview {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 10mm;
+  min-height: 0;
+}
+.d-overview.is-text {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 190mm;
+}
+.d-overview-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.d-summary {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--p-ink);
+}
+.d-points {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5mm;
+  margin-top: 6mm;
+  list-style: none;
+}
+.d-points li {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--p-ink-soft);
+}
+.d-points b {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--p-ink);
+}
+.d-tags {
+  margin-top: auto;
+  padding-top: 5mm;
+  font-size: 11px;
+  color: var(--p-muted);
+}
+.d-overview-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+/* 실제 이미지는 틀이 이미지 비율에 맞춰 줄어들도록(세로로 긴 빈 틀 방지) */
+.d-overview-media .d-shot:has(img) {
+  flex: 0 1 auto;
+}
+.d-overview-media .d-shot:has(img) img {
+  height: auto;
+  max-height: 100%;
+}
+.d-cap {
+  flex: none;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--p-muted);
+}
+
+/* ---- 이미지 없는 프로젝트 두 개를 나란히 ---- */
+.d-brief {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14mm;
+  min-height: 0;
+}
+.d-brief-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.d-brief-item + .d-brief-item {
+  padding-left: 14mm;
+  border-left: 1px solid var(--p-border);
+}
+
+/* ---- 이미지 ---- */
+.d-shot {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.d-shot-frame {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 3mm;
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  background: var(--p-surface);
+  overflow: hidden;
+}
+.d-shot-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---- 이미지 단독 장표 ---- */
+.d-full {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* =============================================================================
    인쇄 시
    ============================================================================= */
 @media print {
@@ -372,6 +756,12 @@
     background: #fff;
     padding: 0;
     display: block;
+  }
+  .deck {
+    gap: 0;
+  }
+  .slide {
+    box-shadow: none;
   }
   .paper {
     box-shadow: none;

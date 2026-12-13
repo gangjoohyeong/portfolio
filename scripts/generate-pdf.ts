@@ -47,7 +47,8 @@ const ALL_TARGETS: Target[] = [
     route: "/print/portfolio/?preview=1",
     landscape: true,
     out: "portfolio.pdf",
-    margin: { top: "11mm", bottom: "11mm", left: "12mm", right: "12mm" },
+    // 장표형: 종이 전체를 장표가 쓰므로 여백 0
+    margin: { top: "0", bottom: "0", left: "0", right: "0" },
   },
 ];
 

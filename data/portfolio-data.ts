@@ -58,6 +58,19 @@ export interface Project {
   liveUrl?: string;
   /** GitHub 링크 (선택) */
   githubUrl?: string;
+  /**
+   * 포트폴리오 PDF(장표형) 이미지 (선택). 첫 장은 프로젝트 개요 장표에,
+   * 나머지는 한 장씩 별도 장표로 크게 들어갑니다.
+   * 지정하지 않으면 images 를 캡션 없이 사용하고, 둘 다 없으면 개요 장표만 글로 채웁니다.
+   */
+  deckShots?: DeckShot[];
+}
+
+export interface DeckShot {
+  /** 이미지 경로 (/images/파일명) */
+  src: string;
+  /** 장표에 함께 표시할 설명 */
+  caption: string;
 }
 
 export interface SkillCategory {
@@ -107,7 +120,7 @@ export const portfolioData: PortfolioData = {
     summary: [
       "RAG, 챗봇, AI 에이전트 제품을 개발해 왔으며, 최근에는 사내 개발과 업무 효율을 높이는 환경과 도구를 만드는 데 집중하고 있습니다.",
       "현재 맡고 있는 사내 AI Agent 플레이그라운드가 대표적인 프로젝트입니다. 연구소가 AI 에이전트를 직접 구성하고 검증해 사업부에 배포할 수 있도록, 온프레미스 Kubernetes 위에 앱 빌드·배포 엔진을 구축했습니다. 또한 개별 운영되던 사내 모델을 단일 게이트웨이로 통합해 키 발급과 모니터링을 붙였고, GPU 예약과 모델 API 키 관리는 MCP 서버로 구현해 Claude Code에서 바로 처리할 수 있게 했습니다.",
-      "반복적인 일상 업무도 같은 방식으로 자동화했습니다. Jira 활동과 캘린더 회의 일정을 모아 업무 기록을 자동 등록하는 Claude Code 스킬과, GitLab 작업을 처리하는 봇 CLI를 만들어 사내에 배포했습니다. 새로운 AI 도구는 실무에 먼저 적용해 보고 팀에 공유하는 편입니다.",
+      "반복적인 일상 업무도 같은 방식으로 자동화했습니다. Jira 활동과 캘린더 회의 일정을 모아 업무 기록을 자동 등록하는 Claude Code 스킬을 만들어 사내에 배포했습니다. 새로운 AI 도구는 실무에 먼저 적용해 보고 팀에 공유하는 편입니다.",
       "이전에는 MCP 기반 에이전트 백엔드와 LangGraph를 활용한 RAG 빌더, NPU 어플라이언스용 RAG를 개발했고, 입사 초기에는 챗봇과 검색엔진 솔루션의 유지보수와 관리 도구 개발을 맡았습니다.",
     ],
     experienceSince: "2023-10",
@@ -118,7 +131,7 @@ export const portfolioData: PortfolioData = {
       company: "㈜와이즈넛",
       position: "대리",
       location: "경기도 성남시",
-      department: "AI 혁신연구소 · AI 어댑티브솔루션팀",
+      department: "AI 혁신연구소 · 연구개발3팀",
       period: "2023.10 - 현재",
       description:
         "AI 에이전트, RAG, 챗봇 등 AI 도메인 기반 제품 엔진 및 관리도구 연구 개발",
@@ -147,6 +160,43 @@ export const portfolioData: PortfolioData = {
         "사내 모델 서빙 환경: vLLM으로 서빙하는 사내 모델(LLM, Embedding, Reranker)을 LiteLLM 게이트웨이로 통합하고 키 발급과 Langfuse 모니터링 적용",
         "AI 에이전트 배포 환경: Langflow 커스텀 및 사내 제품 노드 통합",
       ],
+      deckShots: [
+        {
+          src: "/images/playground-main.png",
+          caption:
+            "메인 화면: 사내 제품 지식, 데모, 기술 검증 서비스를 카드로 모아 두고, 상단에서 모델 상태와 새 소식을 확인하는 포털",
+        },
+        {
+          src: "/images/diagrams/playground-architecture.svg",
+          caption:
+            "전체 구성: 웹과 MCP 서버의 요청을 배포 엔진이 받아 이미지 빌드, 배포 설정 커밋, 시크릿 기록을 처리하면 ArgoCD가 Kubernetes에 반영. 사내 모델은 LiteLLM 게이트웨이로 묶어 제공",
+        },
+        {
+          src: "/images/playground4.png",
+          caption:
+            "빌드·배포 구조: GitLab → buildkitd → Harbor로 이미지를 빌드하고, Engine API가 GitLab에 배포 설정을 올리면 ArgoCD가 Kubernetes에 반영",
+        },
+        {
+          src: "/images/playground-engine.png",
+          caption:
+            "Playground 엔진 화면: 배포된 런타임의 실행 상태를 보고 재시작, 중지, 새 배포를 처리",
+        },
+        {
+          src: "/images/playground5.png",
+          caption:
+            "모델 게이트웨이 구조: 요청을 LiteLLM이 키 검증과 사용 정책 적용 뒤 알맞은 vLLM 모델로 보내고, 사용 기록은 Langfuse에 저장",
+        },
+        {
+          src: "/images/playground-model-status.png",
+          caption:
+            "모델 상태 화면: 게이트웨이와 사내 모델(Chat, Embedding, Rerank)의 최근 30일 가용률과 느림·중단 기록을 1분마다 갱신해 표시",
+        },
+        {
+          src: "/images/playground-monitoring.png",
+          caption:
+            "모델 모니터링 화면: 사내 모델의 API 요청과 토큰 사용량을 계정, 모델, 조직별로 집계",
+        },
+      ],
       technologies: [
         "Kubernetes",
         "ArgoCD",
@@ -165,6 +215,7 @@ export const portfolioData: PortfolioData = {
       ],
       images: [
         "/images/playground-main.png",
+        "/images/diagrams/playground-architecture.svg",
         "/images/playground-monitoring.png",
         "/images/playground-engine.png",
         "/images/playground4.png",
@@ -176,20 +227,40 @@ export const portfolioData: PortfolioData = {
       org: "㈜와이즈넛",
       period: "2026.06 - 2026.11",
       summary:
-        "사내 PMS(업무 기록), Jira, GitLab, Confluence 업무를 Claude Code에서 한국어 요청으로 처리하는 스킬과 CLI 개발 및 사내 배포",
+        "사내 PMS(업무 기록), Jira, Confluence 업무를 Claude Code에서 한국어 요청으로 처리하는 스킬과 CLI 개발 및 사내 배포",
       highlights: [
         "업무 기록 자동화: Jira worklog와 이슈 타임스탬프, Google Calendar 회의 일정으로 날짜별 업무를 귀속해 PMS 등록 초안을 만들고, 평일 아침 스케줄 작업으로 누락분 자동 기록",
-        "GitLab 봇 CLI: Python 표준 라이브러리만 쓴 단일 스크립트로 MR, 이슈의 댓글, 리뷰, 생성과 수정 처리",
+      ],
+      deckShots: [
+        {
+          src: "/images/work-automation-run.jpg",
+          caption:
+            "실행 결과: 평일 아침 스케줄 작업이 근무일정을 판정하고 밀린 사흘 치 업무를 PMS에 등록한 뒤 완료 처리",
+        },
+        {
+          src: "/images/diagrams/work-automation.svg",
+          caption:
+            "업무 기록 흐름: 근무일을 먼저 판정하고 Jira 활동과 회의 일정을 날짜별로 귀속해 PMS에 등록하고 완료 처리",
+        },
+        {
+          src: "/images/work-automation-pms.jpg",
+          caption:
+            "PMS 등록 결과: 위는 12월 평일별 등록현황, 아래는 12-10 일일 업무가 등록되고 수행완료 처리된 상태",
+        },
       ],
       technologies: [
         "Claude Code",
         "Agent Skills",
         "Node.js",
         "Python",
-        "GitLab API",
         "Jira",
         "Atlassian MCP",
         "Google Calendar",
+      ],
+      images: [
+        "/images/work-automation-run.jpg",
+        "/images/diagrams/work-automation.svg",
+        "/images/work-automation-pms.jpg",
       ],
     },
     {
@@ -204,7 +275,20 @@ export const portfolioData: PortfolioData = {
         "요약으로 검색하고 답변 생성: 검색과 답변에는 짧은 요약문을 써서, 모델이 한 번에 읽을 수 있는 분량(4,096 토큰) 안에 상위 문서 3건을 넣어 답변 생성",
         "원문으로 근거 제시: 검색된 요약문과 연결된 원문을 문서 ID로 한 번에 다시 찾아, 화면에는 읽기 쉬운 원문 근거 문서 10건을 함께 표시",
       ],
+      deckShots: [
+        {
+          src: "/images/npu-answer.jpg",
+          caption:
+            "답변 화면: 질문에 대한 답변을 정리해 보여 주고, 오른쪽에 검색된 원문 근거 문서 10건을 함께 표시 (익명화한 시연 데이터)",
+        },
+        {
+          src: "/images/diagrams/npu-rag.svg",
+          caption:
+            "처리 흐름: 질문을 검색 질의로 바꿔 요약 문서를 찾고, 원문을 문서 ID로 한 번에 조회한 뒤 NPU에서 실행한 LLM이 답변을 스트리밍",
+        },
+      ],
       technologies: ["FuriosaAI RNGD", "SF-1", "RAG", "LLM", "Python"],
+      images: ["/images/npu-answer.jpg", "/images/diagrams/npu-rag.svg"],
     },
     {
       title: "MCP 기반 에이전트 개발",
@@ -218,6 +302,22 @@ export const portfolioData: PortfolioData = {
         "긴 대화 처리: 이전 대화는 답변을 지연시키지 않도록 따로 미리 요약해 두고, 대화가 모델이 한 번에 읽을 수 있는 분량을 넘으면 나눠서 요약한 뒤 다시 요청해 대화가 끊기지 않게 함",
         "여러 LLM을 같은 방식으로 호출: Azure OpenAI와 사내 서버에서 실행하는 오픈소스 32B 기반 파인튜닝 모델을 요청마다 골라 같은 API로 호출",
       ],
+      deckShots: [
+        {
+          src: "/images/lloa1.png",
+          caption:
+            "대화 화면: 에이전트가 추론 과정을 단계별로 보여 주며 사내 검색엔진 도구를 골라 호출하는 모습",
+        },
+        {
+          src: "/images/diagrams/mcp-agent.svg",
+          caption:
+            "에이전트 구조: MCP 도구 목록을 LLM 호출 형식으로 바꿔 넘기고, LLM이 고른 도구를 MCP 클라이언트로 실행해 결과를 다시 넘기는 과정을 답이 나올 때까지 반복",
+        },
+        {
+          src: "/images/lloa2.png",
+          caption: "최종 답변: 도구 실행 결과를 바탕으로 절차를 정리해 답변",
+        },
+      ],
       technologies: [
         "Python",
         "FastAPI",
@@ -228,7 +328,11 @@ export const portfolioData: PortfolioData = {
         "SSE",
         "Docker",
       ],
-      images: ["/images/lloa1.png", "/images/lloa2.png"],
+      images: [
+        "/images/lloa1.png",
+        "/images/diagrams/mcp-agent.svg",
+        "/images/lloa2.png",
+      ],
       liveUrl: "https://www.wisenut.com/sub/AIAgent/Llm.php",
     },
     {
@@ -242,6 +346,18 @@ export const portfolioData: PortfolioData = {
         "실행 과정 실시간 표시: 블록이 외부 API 응답을 기다리는 동안 다른 요청 처리가 멈추지 않도록 비동기로 바꾸고, 블록 하나가 끝날 때마다 결과를 화면에 바로 표시",
         "시각적 편집 화면: 블록을 끌어다 연결하는 편집 화면(Vueflow)과 백엔드 연동",
       ],
+      deckShots: [
+        {
+          src: "/images/workflow1.png",
+          caption:
+            "워크플로우 편집 화면: 시작과 끝 사이에 API 호출 블록과 조건 블록을 이어 붙이고, 블록마다 실행 결과를 바로 확인",
+        },
+        {
+          src: "/images/diagrams/rag-builder.svg",
+          caption:
+            "실행 구조: 편집 화면에서 저장한 워크플로우를 LangGraph 그래프로 바꿔 블록 단위로 실행하고, 블록마다 결과를 SSE로 화면에 전송",
+        },
+      ],
       technologies: [
         "Python",
         "FastAPI",
@@ -253,7 +369,7 @@ export const portfolioData: PortfolioData = {
         "Nuxt.js",
         "Vueflow",
       ],
-      images: ["/images/workflow1.png"],
+      images: ["/images/workflow1.png", "/images/diagrams/rag-builder.svg"],
     },
     {
       title: "사내 솔루션 관리도구 개발",
@@ -304,6 +420,22 @@ export const portfolioData: PortfolioData = {
         "검색형 AI: 할루시네이션 최소화를 위한 RAG 기반 Q&A 서비스",
         "모델 서빙 및 백엔드: FastAPI/Transformers 기반 서빙 서버 구축",
         "데이터셋 구축: Polyglot-ko, koBART 기반 파인튜닝 데이터 구성",
+      ],
+      deckShots: [
+        {
+          src: "/images/howcanai_flow.png",
+          caption:
+            "서비스 흐름도: 질문 의도를 분류하고 검색한 상위 문서를 요약해, 답변과 참고 문서, 연관 검색어를 함께 생성",
+        },
+        {
+          src: "/images/howcanai1.png",
+          caption: "웹 화면: 질문 입력창과 추천 질문, 이전 대화 기록",
+        },
+        {
+          src: "/images/howcanai2.png",
+          caption:
+            "모바일 화면: 답변과 출처 링크, 이어서 물어볼 추천 질문을 함께 표시",
+        },
       ],
       technologies: ["FastAPI", "SQLAlchemy", "PostgreSQL", "OpenAI"],
       images: [
