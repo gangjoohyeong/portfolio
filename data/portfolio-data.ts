@@ -216,10 +216,11 @@ export const portfolioData: PortfolioData = {
       images: [
         "/images/playground-main.png",
         "/images/diagrams/playground-architecture.svg",
-        "/images/playground-monitoring.png",
-        "/images/playground-engine.png",
         "/images/playground4.png",
+        "/images/playground-engine.png",
         "/images/playground5.png",
+        "/images/playground-model-status.png",
+        "/images/playground-monitoring.png",
       ],
     },
     {
