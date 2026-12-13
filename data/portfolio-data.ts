@@ -18,8 +18,6 @@ export interface PersonalInfo {
   nameEn: string;
   /** 직함 (예: Software Engineer) */
   title: string;
-  /** 히어로 영역 보조 설명 (경력 기간 뒤에 이어 붙는 한 문장) */
-  heroDescription: string;
   email: string;
   phone: string;
   location: string;
@@ -110,8 +108,6 @@ export const portfolioData: PortfolioData = {
     name: "강주형",
     nameEn: "KANG JOOHYEONG",
     title: "Software Engineer",
-    heroDescription:
-      "RAG, 챗봇 등 AI 솔루션 제품 개발 경험을 가지고 있고, 현재는 Kubernetes 기반의 사내 AI Agent 플레이그라운드 구축에 집중하고 있습니다.",
     email: "bles@kakao.com",
     phone: "010-2607-4948",
     location: "경기도 성남시",

@@ -1,11 +1,10 @@
 import { ArrowDown, FileText, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { portfolioData } from "@/data/portfolio-data";
-import { calcExperience, withBasePath } from "@/lib/site";
+import { withBasePath } from "@/lib/site";
 
 export function Hero() {
   const { personal, experiences } = portfolioData;
-  const exp = calcExperience(personal.experienceSince);
   const company = experiences[0]?.company;
 
   return (
@@ -21,10 +20,6 @@ export function Hero() {
           <br />
           개발자 <span className="text-accent">{personal.name}</span>입니다.
         </h1>
-
-        <p className="animate-rise-2 measure mt-7 text-lg leading-relaxed text-muted sm:text-xl">
-          {exp.label}의 {personal.heroDescription}
-        </p>
 
         <div className="animate-rise-3 mt-10 flex flex-wrap items-center gap-3">
           <a href="#projects" className="btn btn-primary btn-lg">
