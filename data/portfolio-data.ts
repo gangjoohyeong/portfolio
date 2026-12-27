@@ -192,6 +192,16 @@ export const portfolioData: PortfolioData = {
           caption:
             "모델 모니터링 화면: 사내 모델의 API 요청과 토큰 사용량을 계정, 모델, 조직별로 집계",
         },
+        {
+          src: "/images/playground-wanut.png",
+          caption:
+            "와넛 화면: 플레이그라운드 사용 방법, 새 소식, 빈 GPU와 내 예약을 대화로 찾아 주는 도우미. GPU 예약과 API 키 발급은 사용자가 확인 버튼을 눌러야 실행",
+        },
+        {
+          src: "/images/playground-wanut-admin.png",
+          caption:
+            "와넛 관리 화면: 최근 30일 질문 수, 성공률, 첫 글자까지 걸린 시간과 질문마다 쓴 도구(서비스 목록, 모델 상태, 빈 GPU 등)를 집계",
+        },
       ],
       technologies: [
         "Kubernetes",
@@ -217,6 +227,8 @@ export const portfolioData: PortfolioData = {
         "/images/playground5.png",
         "/images/playground-model-status.png",
         "/images/playground-monitoring.png",
+        "/images/playground-wanut.png",
+        "/images/playground-wanut-admin.png",
       ],
     },
     {
